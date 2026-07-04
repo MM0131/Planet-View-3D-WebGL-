@@ -725,14 +725,246 @@ main {
   }
 }
 
-@media (max-width: 640px) {
-  body {
-    line-height: 1.9;
+@media (max-width: 1024px) and (min-width: 641px) {
+  #planet-view {
+    padding: 18px 16px 16px;
+  }
+
+  .title-wrap {
+    top: 20px;
+    left: 20px;
+    transform: none;
+    width: min(520px, calc(100vw - 220px));
+    text-align: left;
+    pointer-events: none;
+  }
+
+  .title-wrap h1 {
+    font-size: clamp(2.7rem, 5vw, 4.6rem);
+  }
+
+  .title-wrap p {
+    font-size: 0.72rem;
+  }
+
+  .hud {
+    width: min(270px, calc(100vw - 30px));
+    padding: 12px;
+    font-size: 0.62rem;
+  }
+
+  .hud-grid {
+    gap: 4px 8px;
+  }
+
+  .hud-tl {
+    top: 16px;
+    left: 16px;
+  }
+
+  .hud-tr {
+    top: 16px;
+    right: 16px;
+  }
+
+  .hud-bl {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .hud-br {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .bottom-hint {
+    bottom: 14px;
+    font-size: 0.68rem;
+  }
+
+  .scroll-arrow {
+    bottom: 38px;
+  }
+
+  .guide-wrap {
+    width: min(100vw - 28px, 100%);
   }
 
   .guide-panel {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 0.84rem;
+    line-height: 1.85;
+  }
+
+  #planet-view {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 10px 18px;
+  }
+
+  #planet-view::before {
+    background: linear-gradient(180deg, rgba(3, 4, 10, 0.18) 0%, rgba(3, 4, 10, 0.5) 100%);
+  }
+
+  #planet-view::after {
+    background: linear-gradient(180deg, rgba(3, 4, 10, 0.08) 0%, rgba(3, 4, 10, 0.42) 100%);
+  }
+
+  .title-wrap {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin-top: 4px;
+    text-align: left;
+    pointer-events: auto;
+  }
+
+  .title-brand {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+  }
+
+  .title-wrap h1 {
+    margin: 8px 0 6px;
+    font-size: clamp(2.5rem, 15vw, 4rem);
+  }
+
+  .title-wrap p {
+    font-size: 0.68rem;
+    line-height: 1.6;
+  }
+
+  .hud {
+    position: static;
+    width: 100%;
+    padding: 12px;
+    border-radius: 18px;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hud-head,
+  .hud-logs,
+  .hud-grid,
+  .hud-list,
+  .hud-info,
+  .hud-warning {
+    font-size: inherit;
+  }
+
+  .hud-grid {
+    gap: 4px 12px;
+  }
+
+  .hud-list {
+    gap: 6px 8px;
+  }
+
+  .hud-bl,
+  .hud-br,
+  .hud-tl,
+  .hud-tr {
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .bottom-hint {
+    position: static;
+    transform: none;
+    max-width: none;
+    text-align: left;
+    order: 99;
+    margin-top: 2px;
+    font-size: 0.64rem;
+    line-height: 1.5;
+  }
+
+  .scroll-arrow {
+    position: static;
+    transform: none;
+    order: 100;
+    width: 100%;
+    max-width: 240px;
+    height: 48px;
+    margin: 2px auto 0;
+  }
+
+  .scroll-arrow-icon {
+    font-size: 1.15rem;
+  }
+
+  .g-nav {
+    padding: 14px 12px 12px;
+    gap: 12px;
+  }
+
+  .nav-brand-wrap {
+    min-width: 0;
+  }
+
+  .nav-brand {
+    font-size: 1rem;
+  }
+
+  .nav-subtitle {
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+  }
+
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    margin-right: -12px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    white-space: nowrap;
+  }
+
+  .guide-wrap {
+    width: min(100vw - 18px, 100%);
+    padding-top: 14px;
+  }
+
+  .guide-panel {
+    margin-bottom: 14px;
     padding: 16px;
-    border-radius: 22px;
+    border-radius: 18px;
+  }
+
+  .guide-panel h2 {
+    font-size: 1.22rem;
+    line-height: 1.28;
+  }
+
+  .section-kicker {
+    margin-bottom: 8px;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+
+  .body-copy {
+    margin-bottom: 14px;
   }
 
   .stat-grid,
@@ -741,27 +973,28 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .hud {
-    width: calc(100vw - 18px);
-    padding: 10px 12px;
+  .stat-card,
+  .format-box,
+  .character-card,
+  .timeline-item {
+    border-radius: 18px;
   }
 
-  .hud-tr,
-  .hud-br {
-    left: 9px;
-    right: 9px;
+  .timeline::before {
+    left: 10px;
   }
 
-  .hud-tr {
-    top: 90px;
+  .timeline-item {
+    padding-left: 28px;
   }
 
-  .hud-br {
-    bottom: 92px;
+  .timeline-item::before {
+    left: 3px;
   }
 
-  .bottom-hint {
-    max-width: 70vw;
-    text-align: center;
+  .mission-code {
+    padding: 14px;
+    font-size: 0.66rem;
+    line-height: 1.85;
   }
 }
