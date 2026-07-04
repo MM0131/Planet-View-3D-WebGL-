@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Freedom Love Code setting guide for Veris - an interactive 3D planet view and lore archive."
+    />
+    <title>Freedom Love Code | Veris Setting Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <div id="loading" aria-live="polite" aria-label="Loading Veris">
+      <div class="loading-card">
+        <div class="loading-brand">Freedom Love Code</div>
+        <div class="loading-title">Preparing Veris</div>
+        <div class="loading-step-list" id="loading-steps"></div>
+        <div class="loading-progress" aria-hidden="true"><span id="loading-progress-bar"></span></div>
+      </div>
+    </div>
+
+    <main>
+      <section id="planet-view" aria-label="Planet View">
+        <canvas id="planet-canvas" aria-hidden="true"></canvas>
+
+        <div class="title-wrap">
+          <div class="title-brand">Freedom Love Code</div>
+          <h1>Veris</h1>
+          <p>Super-Earth · Debris Ring B-7 · 1.16× Earth · 1.08g</p>
+        </div>
+
+        <aside class="hud hud-tl">
+          <div class="hud-head">
+            <span class="hud-dot" aria-hidden="true"></span>
+            <strong>Ring EWS Status</strong>
+          </div>
+          <div class="hud-logs" id="ews-log">
+            <span>ปกติ · ปลอดภัย</span>
+            <span>วัตถุในวงโคจร: 2,847,392</span>
+            <span>Transit Lane A/B: เปิด</span>
+          </div>
+        </aside>
+
+        <aside class="hud hud-tr">
+          <strong>Telemetry</strong>
+          <div class="hud-grid">
+            <span>Ring-Iron</span><span id="telemetry-grade">Grade A+</span>
+            <span>Gravity</span><span>1.08g</span>
+            <span>Day</span><span>27.4h</span>
+            <span>Tilt</span><span>23°</span>
+            <span>Population</span><span>~2,000,000</span>
+            <span>Clock</span><span id="real-clock">--:--:--</span>
+          </div>
+        </aside>
+
+        <aside class="hud hud-bl">
+          <strong>Mission Crew</strong>
+          <div class="hud-list">
+            <span>คีย์</span>
+            <span>จามิน</span>
+            <span>มิน</span>
+            <span>ไทม์</span>
+            <span>ไมล์</span>
+          </div>
+          <div class="hud-warning">warning debris +23%</div>
+        </aside>
+
+        <aside class="hud hud-br">
+          <strong>Camera</strong>
+          <div class="hud-info">Drag / wheel / pinch / double-click</div>
+          <div class="hud-info">Auto-rotate: <span id="auto-status">Off</span></div>
+        </aside>
+
+        <div class="bottom-hint">Scroll ลงเพื่ออ่าน Setting Guide</div>
+        <button class="scroll-arrow" id="scroll-arrow" type="button" aria-label="Scroll to setting guide"><span class="scroll-arrow-icon">↓</span></button>
+      </section>
+
+      <section id="guide" aria-label="Setting Guide">
+        <nav class="g-nav" aria-label="Veris navigation">
+          <div class="nav-brand-wrap">
+            <div class="nav-brand">Freedom Love Code</div>
+            <div class="nav-subtitle">Setting Guide · สำหรับผู้อ่าน</div>
+          </div>
+          <div class="nav-tabs" role="tablist" aria-label="Guide sections">
+            <button class="nav-tab is-active" type="button" data-target="world" role="tab" aria-selected="true">🪐 โลก</button>
+            <button class="nav-tab" type="button" data-target="story" role="tab" aria-selected="false">📖 เรื่อง</button>
+            <button class="nav-tab" type="button" data-target="chars" role="tab" aria-selected="false">👤 ตัวละคร</button>
+            <button class="nav-tab" type="button" data-target="history" role="tab" aria-selected="false">📜 ประวัติ</button>
+            <button class="nav-tab" type="button" data-target="mission" role="tab" aria-selected="false">🚀 ภารกิจ</button>
+            <button class="nav-tab" type="button" data-target="howto" role="tab" aria-selected="false">💡 อ่านยังไง</button>
+          </div>
+        </nav>
+
+        <div class="guide-wrap">
+          <section class="guide-panel" id="world" data-section>
+            <div class="section-kicker">🪐 โลก</div>
+            <h2>Planet Data · Where This Story Happens</h2>
+            <p class="body-copy">ดาว Veris — โลกที่เรื่องนี้เกิดขึ้น</p>
+            <p class="body-copy">ดาว Veris คือดาวเคราะห์หินที่มนุษย์อพยพมาอาศัยเมื่อ 200 ปีก่อน ใหญ่กว่าโลกเก่าเล็กน้อย มีวงแหวนหินและเศษดาวล้อมรอบในระนาบเส้นศูนย์สูตร วงแหวนนั้นสวยงามในเวลากลางคืน และเป็นเกราะป้องกันทางธรรมชาติที่ทำให้ดาวนี้รอดมาได้</p>
+            <p class="body-copy">ชีวิตบนดาว Veris ไม่ต่างจากชีวิตที่รู้จักมากนัก มีโรงพยาบาล โรงเรียน ร้านอาหาร และความขัดแย้งทางการเมือง แต่ทุกคืนมีวงแหวนทอดยาวข้ามท้องฟ้าเหมือนสะพานสีทองจางๆ</p>
+            <p class="body-copy">ระบบหน่วย ทุกคนผ่านโรงเรียนเตรียมก่อน แล้วเข้าหน่วยตามความถนัด ได้แก่ การแพทย์ เทคโนโลยี ธุรกิจ วิทยาศาสตร์ ทหาร และวัฒนธรรม</p>
+            <div class="stat-grid">
+              <article class="stat-card"><span>ขนาด</span><strong>1.16 × โลก</strong><p>รัศมี ~7,400 กม.</p></article>
+              <article class="stat-card"><span>แรงโน้มถ่วง</span><strong>1.08g</strong><p>หนักกว่าโลกเก่า 8% คนที่เกิดที่นี่แข็งแรงกว่า</p></article>
+              <article class="stat-card"><span>วันบนดาว</span><strong>27.4 ชั่วโมง</strong><p>คืนยาวขึ้น เห็นวงแหวนเรืองแสงตลอดคืน</p></article>
+              <article class="stat-card"><span>วงแหวน</span><strong>Debris Ring B-7</strong><p>หิน เศษดาว กว้าง ~12,000 กม.</p></article>
+              <article class="stat-card"><span>ประชากร</span><strong>~2,000,000</strong><p>น้อยมาก ทุกคนสำคัญ</p></article>
+              <article class="stat-card"><span>Ring-Iron</span><strong>เฉพาะที่นี่</strong><p>แร่จากวงแหวน ทุกอาณานิคมต้องการ</p></article>
+            </div>
+            <div class="callout callout-ring">วงแหวนไม่ได้บอกว่าศัตรูเข้ามาไม่ได้ — มันแค่บอกว่าถ้าจะเข้ามา ต้องกล้าพอที่จะเสี่ยง และเราจะมีเวลาเห็นพวกเขามาก่อนเสมอ</div>
+          </section>
+
+          <section class="guide-panel" id="story" data-section>
+            <div class="section-kicker">📖 เรื่อง</div>
+            <h2>Story Context · What Is Happening</h2>
+            <p class="body-copy">เรื่องนี้เกี่ยวกับอะไร</p>
+            <p class="body-copy">เวลาปัจจุบันของเรื่อง คือปีที่ 4 หลังจากที่ตัวละครหลักสำเร็จการศึกษาและแยกกันเข้าหน่วย ทุกคนอายุประมาณ 21–24 ปี ทำงานมา 4 ปีแล้ว ชีวิตดำเนินปกติ — จนกว่าภารกิจสำรวจจะดึงพวกเขามาอยู่ในพื้นที่เดียวกันอีกครั้ง</p>
+            <p class="body-copy">เรื่องนี้เกี่ยวกับ ความรัก มิตรภาพ และความสัมพันธ์ที่ซับซ้อนระหว่างสามคนที่รู้จักกันมาตั้งแต่โรงเรียนเตรียม มีความรู้สึกที่ไม่ได้พูดออกมา ความเจ็บปวดที่เลือกจะอยู่กับมัน และคำถามว่าเมื่อทุกอย่างถูกพูดออกมาแล้ว — จะยังเหลืออะไรอยู่</p>
+            <p class="body-copy">โทนของเรื่อง เงียบ ละเอียดอ่อน ซับซ้อน ไม่มีการเผชิญหน้าดังๆ ทุกอย่างเกิดในประโยคสั้นๆ ในความคิดของมินที่สังเกตทุกอย่างแต่พูดน้อย</p>
+            <div class="format-grid format-gold">
+              <article class="format-box"><span>⚡ รูปแบบการเล่าเรื่อง</span><strong>สามรูปแบบสลับกัน</strong><p>ปัจจุบัน · Archive · Code Log</p></article>
+              <article class="format-box"><span>Present</span><strong>(ชีวิตของมินตอนนี้)</strong><p>เวลาปัจจุบันของเรื่อง</p></article>
+              <article class="format-box"><span>Archive</span><strong>(ฉากอดีตสำคัญ)</strong><p>เหตุการณ์สำคัญที่ถูกเก็บไว้ในอดีต</p></article>
+              <article class="format-box"><span>Code Log</span><strong>(สิ่งที่มินเขียนไว้กับตัวเอง)</strong><p>บันทึกเชิงระบบและความคิดในหัวของมิน</p></article>
+            </div>
+            <div class="callout callout-gold">เรื่องนี้ไม่มีผู้ร้าย — มีแค่คนที่รักกันในแบบที่ตอบรับกันไม่ได้พอดี...</div>
+          </section>
+
+          <section class="guide-panel" id="chars" data-section>
+            <div class="section-kicker">👤 ตัวละคร</div>
+            <h2>Character Guide · Who Is Who</h2>
+            <p class="body-copy">ตัวละครหลักและรอง</p>
+            <div class="character-grid">
+              <article class="character-card accent-a1"><h3>มิน</h3><div>ตัวเอก · POV หลัก · หน่วยเทคโนโลยี</div><p>อายุ 23 ปี · Systems Specialist ดูแลระบบโครงสร้างพื้นฐานดิจิทัลของดาว Veris รวมถึง Ring Early Warning System ชอบวาดรูป ฟังเพลงตลอดเวลา กินของเบาๆ นั่งหลังห้องหรือริมหน้าต่างเสมอ ผู้อ่านอยู่ในหัวของเขาตลอดเรื่อง</p></article>
+              <article class="character-card accent-a2"><h3>จามิน</h3><div>Love Interest · หน่วยการแพทย์</div><p>อายุ 24 ปี · Field Medical หมอที่เก่งที่สุดในสามคน ชอบช่วยเหลือคนโดยไม่ต้องถูกขอ เล่นดนตรีและกีฬาเก่ง มีความรักกับคีย์มาหลายปี รู้ว่ามินรู้สึกอะไร แต่ไม่เคยพูดถึงมัน และก็ไม่เคยปล่อยมือ</p></article>
+              <article class="character-card accent-a3"><h3>คีย์</h3><div>Male Lead · หน่วยธุรกิจ</div><p>อายุ 24 ปี · Mission Lead สายธุรกิจ ผ่านการฝึกทหารระดับสูง คิดเป็นกลยุทธ์ตลอดเวลา รักจามินลึกมาก รู้ว่ามินรักจามิน รู้มาตลอด และเลือกรักษาทั้งสามคนไว้ด้วยกันโดยไม่พูดตรงๆ</p></article>
+              <article class="character-card accent-ring"><h3>ไมล์</h3><div>รุ่นน้อง · Strike Wing Pilot</div><p>อายุ 21 ปี · นักบินวงแหวน ขี้เล่น กวน เข้าหาคนเก่ง คีย์พาเขามารู้จักมิน เป็นคนที่มินปรึกษาเรื่องสับสนโดยเฉพาะเรื่องคีย์และจามิน</p></article>
+              <article class="character-card accent-ring"><h3>ไทม์</h3><div>รุ่นน้อง · Science Lead</div><p>อายุ 21 ปี · นักวิทยาศาสตร์ ละเอียดอ่อน อ่อนไหว ใส่ใจคนอื่น คู่หูกับไมล์ มักถูกเข้าใจผิดว่าเป็นแฟนกัน ทั้งคู่คิดว่าตลกดี มินปรึกษาไทม์เรื่องความรู้สึก</p></article>
+            </div>
+            <div class="callout callout-soft">มินรู้ตำแหน่งของทุกคนในสมการเสมอ — แต่บางทีการรู้ตำแหน่งตัวเองไม่ได้ทำให้อะไรง่ายขึ้นเลย</div>
+          </section>
+
+          <section class="guide-panel" id="history" data-section>
+            <div class="section-kicker">📜 ประวัติ</div>
+            <h2>World History · 200 Years on Veris</h2>
+            <p class="body-copy">200 ปีบนดาว Veris</p>
+            <p class="body-copy">ดาว Veris ไม่ได้ถูกค้นพบแล้วอยู่ได้เลย — มันถูกสร้างขึ้นอย่างช้าๆ โดยคนที่ยอมตายเพื่อให้คนรุ่นถัดไปหายใจได้</p>
+            <div class="timeline">
+              <article class="timeline-item"><span class="timeline-year">ปีที่ 0 — The Landing</span><div class="timeline-copy"><strong>The Twelve Founders — ผู้บัญชาการยาน 12 ลำ</strong><p>ยาน 12 ลำ คน 4,200 คน บรรยากาศยังหายใจไม่ได้ ผู้บัญชาการทั้ง 12 ตายหมดใน Hard Century ชื่อพวกเขาสลักบนกำแพงทุกเมือง ไม่มีรูป — "ใบหน้าสร้างลัทธิ ชื่อสร้างความทรงจำ" วันรำลึก: First Step Day</p></div></article>
+              <article class="timeline-item"><span class="timeline-year">ปีที่ 0–80 — The Hard Century</span><div class="timeline-copy"><strong>The Breathers — นักวิทยาศาสตร์ที่ไม่เคยเห็นท้องฟ้า</strong><p>200+ คนอาสาอยู่นอกโดม 40 ปีเพื่อ terraform ดาว บางคนตายก่อนบรรยากาศจะหายใจได้ วันรำลึก: Open Sky Minute — ทั้งดาวยืนกลางแจ้งพร้อมกันหนึ่งนาที</p></div></article>
+              <article class="timeline-item"><span class="timeline-year">ปีที่ 40–90 — คาบเกี่ยว</span><div class="timeline-copy"><strong>The Ring Runners — นักบิน 47 คน ตาย 28 คน</strong><p>บินทดสอบ Transit Lane โดยไม่มีแผนที่ ข้อมูลที่ส่งกลับมาก่อนตายทำให้ดาวนี้ปลอดภัยจนถึงวันนี้ นักบิน Strike Wing ต้องท่องชื่อ 28 คนก่อนบินทุกครั้ง มินท่องได้ครบ</p></div></article>
+              <article class="timeline-item"><span class="timeline-year">ปีที่ 150–ปัจจุบัน — The New Age</span><div class="timeline-copy"><strong>ยุคที่เรื่องนี้เกิดขึ้น</strong><p>ประชากร ~2 ล้านคน Ring-Iron เริ่มเป็นที่รู้จัก ความขัดแย้งทางการเมืองก่อตัว และสามคนที่รู้จักกันในโรงเรียนเตรียมกำลังจะได้อยู่ในพื้นที่เดียวกันอีกครั้ง</p></div></article>
+            </div>
+          </section>
+
+          <section class="guide-panel" id="mission" data-section>
+            <div class="section-kicker">🚀 ภารกิจ</div>
+            <h2>Mission Briefing · Sector 9 Survey</h2>
+            <p class="body-copy">ภารกิจที่เปลี่ยนทุกอย่าง</p>
+            <p class="body-copy">ภารกิจ Class B Sector 9 ดึงตัวละครทั้งหมดมาอยู่ในยานลำเดียวกัน 5–7 วัน ไม่มีที่หนี</p>
+            <pre class="mission-code">// Mission: Class B · Debris Ring B-7 · Sector 9 Survey
+// Team Lead: คีย์ [หน่วยธุรกิจ]
+// Field Medical: จามิน [หน่วยการแพทย์]
+// Systems Specialist: มิน [หน่วยเทคโนโลยี]
+// Science Lead: ไทม์ [หน่วยวิทยาศาสตร์]
+// Pilot: ไมล์ [Strike Wing]
+// Security: Ring Guard × 2
+// ระยะเวลา: 5–7 วัน · ความเสี่ยง: สูงกว่าปกติ (+23% debris)</pre>
+            <div class="stat-grid mission-stats">
+              <article class="stat-card"><span>วัตถุประสงค์</span><strong>Ring-Iron Survey</strong><p>ประเมินปริมาณแร่ grade B ใน Sector 9</p></article>
+              <article class="stat-card"><span>ความเสี่ยง</span><strong>Debris +23%</strong><p>หนาแน่นกว่าค่าเฉลี่ยมาก</p></article>
+              <article class="stat-card"><span>ยาน</span><strong>ขนาดเล็ก</strong><p>6–8 คน พื้นที่จำกัด ไม่มีที่หนีจากกัน</p></article>
+              <article class="stat-card"><span>Nav System</span><strong>มินเขียนเอง</strong><p>ทดสอบแล้ว 3 รอบ ก่อนภารกิจ 6 วัน</p></article>
+            </div>
+            <div class="callout callout-green">หกคนในยานขนาดเล็ก ห้าถึงเจ็ดวัน ไม่มีที่หนี — นั่นคือสูตรที่ทำให้ทุกอย่างที่เคยเก็บไว้เริ่มหลุดออกมาเอง</div>
+          </section>
+
+          <section class="guide-panel" id="howto" data-section>
+            <div class="section-kicker">💡 อ่านยังไง</div>
+            <h2>Reading Guide · How to Read</h2>
+            <p class="body-copy">อ่านเรื่องนี้ยังไง</p>
+            <p class="body-copy">เรื่องนี้เล่าในมุมมองที่ผู้อ่านอยู่ในหัวของมิน — ไม่ใช่แค่ดูเขา แต่คือเขา ความคิด ความสังเกต และสิ่งที่เขาไม่พูดออกมา ล้วนเป็นสิ่งที่ผู้อ่านได้ยินโดยที่ตัวละครอื่นไม่ได้ยิน</p>
+            <div class="format-grid format-guide">
+              <article class="format-box format-present"><span>📍 ปัจจุบัน (เวลาหลัก)</span><strong>บทที่เล่าชีวิตของมิน</strong><p>ในปีที่ 4 หลังแยกหน่วย จะมีเวลา เช่น 07:12, 13:20 กำกับ เนื้อหาดำเนินต่อไปตามปกติ</p></article>
+              <article class="format-box format-archive"><span>📁 Archive (อดีตเต็มๆ)</span><strong>// Archive · ปีที่ X</strong><p>ฉากสำคัญในอดีตที่ต้องเล่าให้ครบ จะมี code block กำกับ นี่คือการย้อนเวลาเต็มรูปแบบ</p></article>
+              <article class="format-box format-code"><span>// Code Log</span><strong>เสียงตรงที่สุดของมิน</strong><p>อยู่ในกล่องโค้ดสีม่วงจาง บางทีเป็นงาน บางทีเป็นความคิดที่พูดไม่ออก</p></article>
+              <article class="format-box format-flashback"><span>💭 Flashback สั้น</span><strong>ตัวเอียงและเยื้องเข้า</strong><p>ความทรงจำที่ผุดขึ้นมาเองโดยไม่ตั้งใจ ไม่มี transition ชัดเจน</p></article>
+            </div>
+            <div class="callout callout-soft">มินไม่ได้เป็นมินเพราะเขาอ่อนแอ — เขาเป็นมินเพราะเขาเลือก และความแตกต่างระหว่างสองสิ่งนั้นคือทั้งหมดของเรื่องนี้</div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
